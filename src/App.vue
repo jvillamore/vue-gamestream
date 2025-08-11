@@ -1,5 +1,6 @@
 <script setup>
 import LayoutHero from './components/Layout/LayoutHero.vue';
+
 </script>
 
 <template>

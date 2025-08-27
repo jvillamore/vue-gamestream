@@ -33,7 +33,7 @@ onMounted(() => {
 
 <template>
   <LayoutHero />
-  <GameCard :game="state.data[0]"></GameCard>
+  <GameCard v-for="game in state.data" :key="game.title" :game="game"></GameCard>
   <main></main>
 </template>
 

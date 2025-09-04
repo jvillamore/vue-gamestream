@@ -1,6 +1,7 @@
 <script setup>
 import GameCard from './components/Games/GameCard.vue'
 import LayoutHero from './components/Layout/LayoutHero.vue'
+import GameLayout from './components/Games/GameLayout.vue'
 import { onMounted, reactive } from 'vue'
 
 const API_URL = 'https://gamestreamapi.herokuapp.com/api/games'
@@ -33,7 +34,12 @@ onMounted(() => {
 
 <template>
   <LayoutHero />
-  <GameCard v-for="game in state.data" :key="game.title" :game="game"></GameCard>
+  <GameLayout>
+    <template #title>
+      <h1 class="text-4xl font-bold text-center mb-8">Welcome to GameStream</h1>
+    </template>
+    <GameCard v-for="game in state.data" :key="game.title" :game="game"></GameCard>
+  </GameLayout>
   <main></main>
 </template>
 
